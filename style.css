@@ -1,0 +1,46 @@
+:root{--bg:#101217;--surface:#191c24;--line:#2c313d;--text:#f2f3f5;--muted:#a3a9b7;--accent:#a9b8ff;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(60rem 40rem at 85% 0,#a9b8ff1c,transparent 70%) var(--bg);color:var(--text);font:1rem/1.75 "Be Vietnam Pro",system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1100px,100% - 2.5rem);margin-inline:auto}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:0 1.5rem;padding:.4rem max(1.25rem,(100% - 1100px)/2);background:#101217e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav a{padding:.6rem 0;color:var(--muted)}
+nav a:hover{color:var(--accent)}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;letter-spacing:-.025em}
+h1{font-size:clamp(3rem,9vw,7rem)}
+h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:2rem}
+.hero{min-height:85svh;display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:4rem;padding-block:3rem}
+.intro{display:grid;gap:1.1rem;justify-items:start;animation:up .7s ease both}
+.role{font-size:1.25rem;color:var(--accent)}
+.intro>p:not(.role){max-width:32rem;color:var(--muted)}
+.button{padding:.75rem 1.5rem;border:1px solid var(--line);border-radius:99px;transition:.2s}
+.button:hover{border-color:var(--accent);color:var(--accent)}
+.avatar{width:100%;max-width:360px;height:auto;aspect-ratio:4/5;object-fit:cover;justify-self:end;border-radius:999px 999px 24px 24px;border:1px solid var(--line);box-shadow:18px 18px 0 -1px var(--surface)}
+section{padding-block:6rem;border-top:1px solid var(--line);scroll-margin-top:1rem}
+.about{display:grid;grid-template-columns:1fr 1.6fr;gap:3rem}
+.about p{max-width:38rem;color:var(--muted);margin-bottom:1.25rem}
+.about .lead{font-size:1.5rem;line-height:1.6;color:var(--text)}
+.links{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.links a{display:flex;align-items:center;gap:1rem;height:100%;padding:1.5rem;background:var(--surface);border:1px solid var(--line);border-radius:18px;font-size:1.2rem;transition:transform .2s,border-color .2s}
+.links a:hover,.links a:focus-visible{transform:translateY(-4px);border-color:var(--accent)}
+.links svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.links small{display:block;font-size:.875rem;color:var(--muted)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;padding-block:2rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.js .reveal.visible{opacity:1;transform:none}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+@media(max-width:1024px){.hero{gap:2rem}.about{grid-template-columns:1fr;gap:0}}
+@media(max-width:700px){
+  nav{justify-content:center}
+  .hero{grid-template-columns:1fr;min-height:0;gap:2.5rem;padding-block:2rem 4rem}
+  .avatar{order:-1;justify-self:center;max-width:220px}
+  .intro{justify-items:center;text-align:center}
+  section{padding-block:4rem}
+  .links{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+  .links a:hover{transform:none}
+}
